@@ -41,7 +41,7 @@ public class ExcelOperations {
 				//read data row by row and put in map
 		HashMap<String, String> hm = new HashMap<String, String>();
 		for (int i = 0; i < sh.getRow(0).getLastCellNum(); i++) {
-			sh.getRow(rowNum).getCell(i).setCellType(CellType.STRING);
+			sh.getRow(rowNum).getCell(i).getStringCellValue();
 			//System.out.println(sh.getRow(0).getCell(i).toString());
 			hm.put(sh.getRow(0).getCell(i).toString(), sh.getRow(rowNum).getCell(i).toString());
 			//System.out.println("from excel getting this data");
