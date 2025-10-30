@@ -20,7 +20,8 @@ public class CommonConstants {
 		
 		//public static final String VERIFICATIONMANAGERUSERNAME = "vmmanager272@gmail.com";
 		//public static final String VERIFICATIONMANAGERPASSWORD = "Vmanager@272";
-		
+
+	   public static final Integer TIMEOUT = 20;
 		
 
 }

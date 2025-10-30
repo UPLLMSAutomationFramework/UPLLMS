@@ -18,7 +18,14 @@ import org.testng.Assert;
 import testBase.TestBase;
 
 public class CommonMethods {
-	
+
+	public String getElementText(WebElement element)
+	{
+		return element.getText();
+
+	}
+
+
 	//common method to select dd value
 	public void selectDropdownOption(WebElement element, String valueToBeSelected) throws Exception {
 		Select os = new Select(element);

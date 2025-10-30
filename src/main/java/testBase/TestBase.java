@@ -1,5 +1,6 @@
 package testBase;
 
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.WebDriver;
@@ -14,6 +15,9 @@ import pageObjects.HomePageObjects;
 import pageObjects.LoginPageObjects;
 import pageObjects.SalesManagerObjects;
 import pageObjects.VerificationManPageObjects;
+import pageObjects.uplLms.UplLmsDashboardPageObjects;
+import pageObjects.uplLms.UplLmsHomePageObjects;
+import pageObjects.uplLms.UplLmsLoginPageObjects;
 import reusableComponents.CommonMethods;
 //import pageObjects.EnterInsurantDataPageObjects;
 //import pageObjects.EnterProductDataPageObjects;
@@ -31,14 +35,17 @@ public class TestBase extends ObjectsRepo{
 	public SalesManagerObjects salesManagerObjects;
 	public CommonMethods commonMethods = new CommonMethods();
 	public VerificationManPageObjects verifyManger;
-	
+	public UplLmsHomePageObjects uplLmsHomePageObjects;
+	public UplLmsLoginPageObjects uplLmsLoginPageObjects;
+	public UplLmsDashboardPageObjects uplLmsDashboardPageObjects;
+
 	public void LaunchBrowserAndNavigate() throws Exception {
 		//read prop file and get browser and url
 		String browser = PropertiesOperations.getPropertyValueByKey("browser");
 		String url = PropertiesOperations.getPropertyValueByKey("url");
 		
 		if(browser.equalsIgnoreCase("chrome")) {
-			WebDriverManager.chromedriver().setup();
+			WebDriverManager.chromedriver().clearDriverCache().setup();
 			 driver = new ChromeDriver();
 		} else if(browser.equalsIgnoreCase("firefox")) {
 			WebDriverManager.firefoxdriver().setup();
@@ -48,7 +55,7 @@ public class TestBase extends ObjectsRepo{
 			 driver = new InternetExplorerDriver();
 		}
 
-		driver.manage().timeouts().implicitlyWait(50, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
 		driver.manage().window().maximize();
 		
 		driver.get(url);
@@ -62,6 +69,9 @@ public class TestBase extends ObjectsRepo{
 		loginPageObjects = new LoginPageObjects();
 		salesManagerObjects = new SalesManagerObjects();
 		verifyManger = new VerificationManPageObjects();
+		uplLmsHomePageObjects = new UplLmsHomePageObjects();
+		uplLmsLoginPageObjects = new UplLmsLoginPageObjects();
+		uplLmsDashboardPageObjects = new UplLmsDashboardPageObjects();
 	}
 	
 	@AfterMethod
